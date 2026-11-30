@@ -17,6 +17,11 @@ field IDs, OSM estate-polygon guard):
 Field-level comparison EDA across growers (boundaries, CDL/MNC rotation, weather
 series → 9 figures / 12 tables / manifest):
 [../eda/eda-field-comparison/README.md](../eda/eda-field-comparison/README.md).
+Field-season storyline for one field-year (Sentinel-2 NDVI, rainfall, temperature
+extremes, cumulative GDD on one axis → dashboard / event table / summary CSV):
+[../eda/eda-season-storyline/README.md](../eda/eda-season-storyline/README.md).
+Runtime entrypoints for both live in `src/scripts/eda/` and write under
+`${DATA_PIPELINE_DATA_ROOT}/data-pipeline/eda/`.
 - Field-scale maps (any figure drawing one field polygon) use the field-local
   UTM frame, origin-at-SW-corner axes and boxed north arrow, with optional
   viewport rotation — [references/field-map-frame.md](references/field-map-frame.md).

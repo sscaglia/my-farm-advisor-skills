@@ -287,14 +287,45 @@ The umbrella entrypoint is [`SKILL.md`](SKILL.md). From there, the skill routes 
 | Strategy         | Crop strategy and maturity planning workflows                          | [`strategy/INDEX.md`](strategy/INDEX.md)                 |
 | Weather          | NASA POWER weather ingestion and downstream weather analysis           | [`weather/INDEX.md`](weather/INDEX.md)                   |
 
-The EDA area carries one runnable, code-backed subskill: **Field-Comparison EDA**
-([`eda/eda-field-comparison/`](eda/eda-field-comparison/)). It compares field boundaries,
+The EDA area carries two runnable, code-backed subskills. **Field-Comparison EDA**
+([`eda/eda-field-comparison/`](eda/eda-field-comparison/)) compares field boundaries,
 CDL/MNC crop history, and daily weather across growers at field, field-year, and grower
 level, and writes static artifacts only — nine PNG figures, twelve CSV tables, and a
 `manifest.json` — to
 `${DATA_PIPELINE_DATA_ROOT}/data-pipeline/eda/field-comparison/`. The one-time Assignment 2
 write-up assembled from those artifacts is
 [`eda/field-comparison-report.html`](eda/field-comparison-report.html).
+
+### Assignment 3 — Crop Health & Environment Analysis
+
+**Skill:** [`eda-season-storyline`](eda/eda-season-storyline/README.md) — one aligned
+season dashboard per field-year, with generated annotations and captions.
+
+- **Field-year:** `ia-r3` (Kossuth County, Iowa, 661.9 ac), a corn/soybean rotation.
+  Prototype **2024, corn**: 97.6 % of field pixels in the USDA CDL, 7 clean Sentinel-2
+  scenes (33-day longest gap), 214 days of complete weather. All five seasons
+  (2021-2025) are rendered, including the dry 2022 and the split 2025 (90.4 % soy).
+- **Inputs (approved `data-pipeline` tree only):** the field's `daily_weather.csv`
+  (NASA POWER), `derived/tables/ia_<year>_cdl.csv` for the crop-year, and the Sentinel-2
+  manifest plus `*_ndvi.tif` rasters.
+- **Metrics:** GDD base 10 °C on daily mean `T2M`; wet day ≥ 1 mm, heavy rain ≥ 25 mm;
+  heat day `T2M_MAX ≥ 32 °C`; frost day `T2M_MIN ≤ 0 °C`; dry spell ≥ 14 consecutive
+  days < 1 mm; NDVI peak, fastest green-up, trapezoidal NDVI·days; a same-field
+  2021-2025 climate reference on every panel.
+- **Dashboard:** `my-farm-advisor/eda/eda-season-storyline/examples/output/ia-r3_2024_season_dashboard.png`
+  (other years beside it). Under `data-pipeline` the same run writes to
+  `eda/season-storyline/ia-r3/`.
+- **Rerun:** `run_season_storyline.py --grower ia-grower --field ia-r3 --years 2021 2022 2023 2024 2025 --prototype-year 2024`
+  (full command in the [subskill README](eda/eda-season-storyline/README.md#run-it)).
+- **Limitations:** seven scenes per season with gaps of 33-55 days, so the NDVI line is
+  interpolated between observations; NDVI is a single field mean, never per-pixel;
+  Sentinel-2 only, because the runtime's Landsat NDVI does not reproduce from its own
+  red/NIR bands; weather is a county grid cell shared with `ia-r2`, not a rain gauge;
+  the climate mean is the mean of the years passed to `--years`; the crop label is the
+  dominant CDL class, not a whole-field promise; and nothing here is a yield model.
+  `ar-r1` was rejected — no Argentine CDL and no December-February scenes for the
+  summer-crop peak.
+
 
 ## Typical Workflow
 

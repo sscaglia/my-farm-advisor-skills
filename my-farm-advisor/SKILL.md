@@ -50,7 +50,9 @@ Open the subtree index that matches the request:
 - Use **Terrain** for DEM source policy, elevation provenance, and terrain derivatives.
 - Use **EDA** for exploration, comparisons, correlations, visualization, and time series.
   For a runnable field-level comparison across growers (boundaries, CDL/MNC rotation,
-  weather series), open `eda/eda-field-comparison/README.md`.
+  weather series), open `eda/eda-field-comparison/README.md`. For one field's season
+  storyline on a single dated axis (NDVI, rainfall, temperature, cumulative GDD),
+  open `eda/eda-season-storyline/README.md`.
 - Use **Data Sources** for canonical data rebuilds and farm-level intelligence reporting.
 - Use **Strategy** for maturity planning and crop-strategy decisions.
 - Use **Weather** for NASA POWER weather acquisition and downstream farm weather analysis.

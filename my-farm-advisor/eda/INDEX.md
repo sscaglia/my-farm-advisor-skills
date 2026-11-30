@@ -14,3 +14,4 @@ Runnable analysis (reads the runtime, writes static artifacts):
 
 - [Field Comparison](eda-field-comparison/README.md) - boundaries, CDL/MNC rotation, and weather series across growers; 9 figures, 12 tables, one manifest
   - One-time Assignment 2 report (self-contained HTML): [field-comparison-report.html](field-comparison-report.html)
+- [Season Storyline](eda-season-storyline/README.md) - one field-year per dashboard: Sentinel-2 NDVI, rainfall, temperature extremes, and cumulative GDD on a shared date axis; generated annotations, event table, summary CSV, one manifest
