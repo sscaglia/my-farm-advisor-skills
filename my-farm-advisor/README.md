@@ -278,6 +278,7 @@ The umbrella entrypoint is [`SKILL.md`](SKILL.md). From there, the skill routes 
 | Area             | What it covers                                                         | Start here                                               |
 | ---------------- | ---------------------------------------------------------------------- | -------------------------------------------------------- |
 | Admin            | Geospatial administration and interactive map workflows                | [`admin/INDEX.md`](admin/INDEX.md)                       |
+| Dashboard        | Interactive grower-level row-crop intelligence dashboard               | [`dashboard/INDEX.md`](dashboard/INDEX.md)               |
 | Data Sources     | Canonical rebuilds, data pipelines, and farm intelligence reporting    | [`data-sources/INDEX.md`](data-sources/INDEX.md)         |
 | EDA              | Exploratory analysis, comparisons, correlations, and time-series views | [`eda/INDEX.md`](eda/INDEX.md)                           |
 | Field Management | Boundaries, field sampling, and headlands workflows                    | [`field-management/INDEX.md`](field-management/INDEX.md) |
@@ -295,6 +296,32 @@ level, and writes static artifacts only — nine PNG figures, twelve CSV tables,
 `${DATA_PIPELINE_DATA_ROOT}/data-pipeline/eda/field-comparison/`. The one-time Assignment 2
 write-up assembled from those artifacts is
 [`eda/field-comparison-report.html`](eda/field-comparison-report.html).
+
+### Final Project — Row Crop Intelligence Dashboard
+
+**Skill:** [`dashboard/row-crop-intelligence/`](dashboard/row-crop-intelligence/README.md) —
+decision-first grower-level Streamlit + Plotly dashboard for integrated field
+intelligence. It answers **which core field the grower should inspect or
+prioritize first next season (2026 from 2025 evidence) and what is driving that
+priority**, evaluates all farm fields, selects core analytical fields with a
+transparent rule, and reports excluded fields with reasons.
+
+- **Reference farm:** `ar-grower` / `ar-farm`, Entre Ríos, Argentina (10 fields;
+  core 5: `ar-r1`, `ar-r2`, `ar-r3`, `ar-o5`, `ar-o7`; excluded 5:
+  `ar-o1`, `ar-o2`, `ar-o3` non-agricultural in 2025; `ar-o4`, `ar-o6` missing
+  INTA soil summary).
+- **Dashboard tabs:** top decision banner (evidence year → next-season horizon
+  + dynamic current-view priority call), Overview (ranking + vigor-vs-soil
+  scatter + selected-field snapshot), Farm map, Crop health & rotation
+  (Sentinel-2 NDVI + MNC crop composition), Weather & climate (rain,
+  temperature, GDD campaigns), Soil & sustainability (INTA score + SoilGrids
+  cross-check), Field explorer (all-field coverage audit).
+- **Run:** install `streamlit` and `plotly` in the runtime virtualenv, then
+  `run_row_crop_dashboard.py --grower ar-grower --farm ar-farm` from the repo
+  root (see the [skill README](dashboard/row-crop-intelligence/README.md#quick-start)).
+- **Write-up:** [`dashboard/row-crop-intelligence/docs/SUPPLEMENTARY_DASHBOARD_INFO.md`](dashboard/row-crop-intelligence/docs/SUPPLEMENTARY_DASHBOARD_INFO.md)
+  covers project overview, datasets, dashboard explanation, analytical
+  interpretation, and AI usage.
 
 ### Assignment 3 — Crop Health & Environment Analysis
 

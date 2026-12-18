@@ -29,6 +29,7 @@ Use My Farm Advisor as the umbrella skill for agricultural data-science and farm
 Open the subtree index that matches the request:
 
 - [Admin](admin/INDEX.md)
+- [Dashboard](dashboard/INDEX.md)
 - [Data Sources](data-sources/INDEX.md)
 - [EDA](eda/INDEX.md)
 - [Field Management](field-management/INDEX.md)
@@ -53,6 +54,12 @@ Open the subtree index that matches the request:
   weather series), open `eda/eda-field-comparison/README.md`. For one field's season
   storyline on a single dated axis (NDVI, rainfall, temperature, cumulative GDD),
   open `eda/eda-season-storyline/README.md`.
+- Use **Dashboard** for the interactive decision-first Row Crop Intelligence
+  dashboard (Streamlit + Plotly: top decision banner for which core field to
+  inspect first next season and why, field ranking, farm map, Sentinel-2 NDVI
+  time series, rotation, weather/climate, INTA soil health, coverage audit).
+  Open `dashboard/row-crop-intelligence/README.md`; final-project write-up in
+  `dashboard/row-crop-intelligence/docs/SUPPLEMENTARY_DASHBOARD_INFO.md`.
 - Use **Data Sources** for canonical data rebuilds and farm-level intelligence reporting.
 - Use **Strategy** for maturity planning and crop-strategy decisions.
 - Use **Weather** for NASA POWER weather acquisition and downstream farm weather analysis.

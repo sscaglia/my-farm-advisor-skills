@@ -20,8 +20,15 @@ series → 9 figures / 12 tables / manifest):
 Field-season storyline for one field-year (Sentinel-2 NDVI, rainfall, temperature
 extremes, cumulative GDD on one axis → dashboard / event table / summary CSV):
 [../eda/eda-season-storyline/README.md](../eda/eda-season-storyline/README.md).
-Runtime entrypoints for both live in `src/scripts/eda/` and write under
-`${DATA_PIPELINE_DATA_ROOT}/data-pipeline/eda/`.
+Grower-level Row Crop Intelligence dashboard (decision-first Streamlit + Plotly →
+top decision banner for which core field to inspect first next season and why,
+field ranking, farm map, NDVI time series, rotation, weather/climate, INTA soil
+health, coverage audit; skill in `dashboard/row-crop-intelligence/`):
+[../dashboard/row-crop-intelligence/README.md](../dashboard/row-crop-intelligence/README.md).
+Runtime entrypoints for these live in `src/scripts/eda/` and
+`src/scripts/dashboard/`; EDA outputs write under
+`${DATA_PIPELINE_DATA_ROOT}/data-pipeline/eda/` and dashboard bundles under
+`${DATA_PIPELINE_DATA_ROOT}/data-pipeline/growers/<grower>/farms/<farm>/derived/dashboards/`.
 - Field-scale maps (any figure drawing one field polygon) use the field-local
   UTM frame, origin-at-SW-corner axes and boxed north arrow, with optional
   viewport rotation — [references/field-map-frame.md](references/field-map-frame.md).
