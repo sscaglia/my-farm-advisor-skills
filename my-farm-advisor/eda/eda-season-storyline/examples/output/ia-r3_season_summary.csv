@@ -1,0 +1,6 @@
+field_id,year,crop,cdl_pct,cdl_source,ndvi_scenes,ndvi_scenes_dropped,ndvi_max_gap_days,ndvi_season_integral,precip_mm,precip_mean_mm,wet_days,max_day_rain_mm,gdd10,gdd10_mean,heat_days,hottest_c,frost_days,days,missing_days
+ia-r3,2021,Soybeans,98.62,cdl,7,0,55,99.1,559.6,604.5,66,34.9,1935.5,1865.6,37,38.5,11,214,0
+ia-r3,2022,Corn,98.42,cdl,7,0,45,73.6,455.5,604.5,64,34.5,1843.5,1865.6,36,38.8,26,214,0
+ia-r3,2023,Soybeans,98.36,cdl,7,0,47,63.3,500.3,604.5,66,38.1,1970.5,1865.6,37,40.2,18,214,0
+ia-r3,2024,Corn,97.58,cdl,7,0,33,64.4,748.1,604.5,78,57.8,1807.1,1865.6,7,36.1,7,214,0
+ia-r3,2025,Soybeans,90.44,cdl,7,0,43,63.3,759.0,604.5,69,47.2,1771.3,1865.6,6,35.8,8,214,0

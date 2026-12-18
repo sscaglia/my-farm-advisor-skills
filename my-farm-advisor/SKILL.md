@@ -29,6 +29,7 @@ Use My Farm Advisor as the umbrella skill for agricultural data-science and farm
 Open the subtree index that matches the request:
 
 - [Admin](admin/INDEX.md)
+- [Dashboard](dashboard/INDEX.md)
 - [Data Sources](data-sources/INDEX.md)
 - [EDA](eda/INDEX.md)
 - [Field Management](field-management/INDEX.md)
@@ -43,11 +44,22 @@ Open the subtree index that matches the request:
 - Use **Field Management** for boundaries, deterministic field sampling, or headlands.
 - Use **Imagery** for Landsat or Sentinel-2 scene acquisition and vegetation products.
 - Use **Soil** for soil/crop-layer data with country-aware routing: US → SSURGO/gNATSGO, Canada →
-  Ontario DSS ladder, Australia → SLGA/ASF grids + ANSIS sites, anywhere else → SoilGrids 250 m floor
+  Ontario DSS ladder, Australia → SLGA/ASF grids + ANSIS sites, Argentina (Entre Ríos) → INTA
+  1:100,000 survey, anywhere else → SoilGrids 250 m floor
   (decision table in `soil/soil-routing.md`; verified endpoints in
   [references/non-us-soil-sources.md](references/non-us-soil-sources.md)). No silent cross-border fills.
 - Use **Terrain** for DEM source policy, elevation provenance, and terrain derivatives.
 - Use **EDA** for exploration, comparisons, correlations, visualization, and time series.
+  For a runnable field-level comparison across growers (boundaries, CDL/MNC rotation,
+  weather series), open `eda/eda-field-comparison/README.md`. For one field's season
+  storyline on a single dated axis (NDVI, rainfall, temperature, cumulative GDD),
+  open `eda/eda-season-storyline/README.md`.
+- Use **Dashboard** for the interactive decision-first Row Crop Intelligence
+  dashboard (Streamlit + Plotly: top decision banner for which core field to
+  inspect first next season and why, field ranking, farm map, Sentinel-2 NDVI
+  time series, rotation, weather/climate, INTA soil health, coverage audit).
+  Open `dashboard/row-crop-intelligence/README.md`; final-project write-up in
+  `dashboard/row-crop-intelligence/docs/SUPPLEMENTARY_DASHBOARD_INFO.md`.
 - Use **Data Sources** for canonical data rebuilds and farm-level intelligence reporting.
 - Use **Strategy** for maturity planning and crop-strategy decisions.
 - Use **Weather** for NASA POWER weather acquisition and downstream farm weather analysis.

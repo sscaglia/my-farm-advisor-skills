@@ -161,6 +161,19 @@ still feeds the compact soil panel of the full-season field report; the standalo
 per-field soil figure is the USDA **texture triangle** above — sand/silt/clay lives in
 the triangle, not in bar charts of unrelated numbers side by side.
 
+**Season storyline — one field, one season, four aligned panels.** Rendered by
+[`eda-season-storyline`](my-farm-advisor/eda/eda-season-storyline/README.md), which
+puts Sentinel-2 NDVI, daily rainfall, the temperature band and cumulative GDD on a
+single dated axis and generates every annotation and caption from the event table it
+writes beside the image (`ia-r3`, Kossuth County, Iowa — corn, 2024):
+
+![ia-r3 2024 season dashboard](my-farm-advisor/eda/eda-season-storyline/examples/output/ia-r3_2024_season_dashboard.png)
+
+Wet year, dry finish: 748 mm against a 604 mm five-year mean, 57.8 mm in one day on
+21 May, then 40 consecutive days under 1 mm from 20 Sep — while NDVI peaked at 0.59 on
+3 Aug at 1,034 GDD₁₀. All five seasons of the field are rendered by the same command.
+
+
 ### Per-year crop classification anywhere — keyless satellite imagery
 
 Rendered by [`render_worldcereal.py`](my-farm-advisor/data-pipeline/src/scripts/render_worldcereal.py) and [`render_worldcereal_cdl.py`](my-farm-advisor/data-pipeline/src/scripts/render_worldcereal_cdl.py)

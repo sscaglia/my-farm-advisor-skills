@@ -1,0 +1,152 @@
+{
+  "field_id": "ia-r3",
+  "year": 2024,
+  "crop": "Corn",
+  "cdl_pct": 97.58,
+  "season": {
+    "start": "2024-04-01",
+    "end": "2024-10-31"
+  },
+  "events": [
+    {
+      "year": 2024,
+      "code": "ndvi_peak",
+      "panel": "01 NDVI",
+      "date": "2024-08-03",
+      "end_date": "",
+      "value": 0.59,
+      "unit": "NDVI",
+      "detail": "NDVI peaked at 0.59 on 3 Aug at 1,034 GDD\u2081\u2080."
+    },
+    {
+      "year": 2024,
+      "code": "ndvi_green_up",
+      "panel": "01 NDVI",
+      "date": "2024-06-14",
+      "end_date": "2024-07-12",
+      "value": 0.31,
+      "unit": "NDVI change",
+      "detail": "NDVI rose 0.26 \u2192 0.57 between 14 Jun and 12 Jul.",
+      "start_ndvi": 0.26,
+      "end_ndvi": 0.57
+    },
+    {
+      "year": 2024,
+      "code": "ndvi_drop",
+      "panel": "01 NDVI",
+      "date": "2024-09-02",
+      "end_date": "2024-10-05",
+      "value": -0.33,
+      "unit": "NDVI change",
+      "detail": "NDVI fell 0.58 \u2192 0.25 between 2 Sep and 5 Oct.",
+      "start_ndvi": 0.58,
+      "end_ndvi": 0.25
+    },
+    {
+      "year": 2024,
+      "code": "ndvi_scenes",
+      "panel": "01 NDVI",
+      "date": "2024-04-01",
+      "end_date": "",
+      "value": 7,
+      "unit": "scenes",
+      "detail": "7 clear Sentinel-2 scenes in the season, longest gap 33 days."
+    },
+    {
+      "year": 2024,
+      "code": "rain_max",
+      "panel": "02 Precipitation",
+      "date": "2024-05-21",
+      "end_date": "",
+      "value": 57.8,
+      "unit": "mm",
+      "detail": "Heaviest rain 57.8 mm on 21 May."
+    },
+    {
+      "year": 2024,
+      "code": "rain_total",
+      "panel": "02 Precipitation",
+      "date": "2024-10-31",
+      "end_date": "",
+      "value": 748.1,
+      "unit": "mm",
+      "detail": "Season rainfall 748 mm vs 604 mm in the 2021\u20132025 mean (+144 mm)."
+    },
+    {
+      "year": 2024,
+      "code": "dry_spell",
+      "panel": "02 Precipitation",
+      "date": "2024-09-20",
+      "end_date": "2024-10-29",
+      "value": 40,
+      "unit": "days",
+      "detail": "40 days with <1 mm from 20 Sep to 29 Oct."
+    },
+    {
+      "year": 2024,
+      "code": "heat",
+      "panel": "03 Temperature",
+      "date": "2024-08-26",
+      "end_date": "",
+      "value": 7,
+      "unit": "days >= 32 C",
+      "detail": "7 days reached 32 \u00b0C; hottest 36.1 \u00b0C on 26 Aug."
+    },
+    {
+      "year": 2024,
+      "code": "frost",
+      "panel": "03 Temperature",
+      "date": "2024-10-16",
+      "end_date": "",
+      "value": 7,
+      "unit": "frost days",
+      "detail": "Frost: last spring frost 21 Apr (\u22122.8 \u00b0C); first autumn frost 16 Oct (\u22120.7 \u00b0C)."
+    },
+    {
+      "year": 2024,
+      "code": "gdd_total",
+      "panel": "04 Cumulative GDD",
+      "date": "2024-10-31",
+      "end_date": "",
+      "value": 1807.1,
+      "unit": "GDD10",
+      "detail": "1,807 GDD\u2081\u2080 vs 1,866 in the 2021\u20132025 mean (\u221258)."
+    },
+    {
+      "year": 2024,
+      "code": "gdd_500",
+      "panel": "04 Cumulative GDD",
+      "date": "2024-06-22",
+      "end_date": "",
+      "value": 500,
+      "unit": "GDD10",
+      "detail": "500 GDD\u2081\u2080 reached 22 Jun."
+    },
+    {
+      "year": 2024,
+      "code": "gdd_1000",
+      "panel": "04 Cumulative GDD",
+      "date": "2024-08-01",
+      "end_date": "",
+      "value": 1000,
+      "unit": "GDD10",
+      "detail": "1,000 GDD\u2081\u2080 reached 1 Aug."
+    },
+    {
+      "year": 2024,
+      "code": "gdd_1500",
+      "panel": "04 Cumulative GDD",
+      "date": "2024-09-15",
+      "end_date": "",
+      "value": 1500,
+      "unit": "GDD10",
+      "detail": "1,500 GDD\u2081\u2080 reached 15 Sep."
+    }
+  ],
+  "captions": [
+    "01 NDVI \u2014 NDVI peaked at 0.59 on 3 Aug at 1,034 GDD\u2081\u2080 \u00b7 NDVI rose 0.26 \u2192 0.57 between 14 Jun and 12 Jul.",
+    "02 Precipitation \u2014 Heaviest rain 57.8 mm on 21 May. Season rainfall 748 mm vs 604 mm in the 2021\u20132025 mean (+144 mm). 40 days with <1 mm from 20 Sep to 29 Oct.",
+    "03 Temperature \u2014 7 days reached 32 \u00b0C; hottest 36.1 \u00b0C on 26 Aug. Frost: last spring frost 21 Apr (\u22122.8 \u00b0C); first autumn frost 16 Oct (\u22120.7 \u00b0C).",
+    "04 Cumulative GDD \u2014 1,807 GDD\u2081\u2080 vs 1,866 in the 2021\u20132025 mean (\u221258). 1,000 GDD\u2081\u2080 reached 1 Aug."
+  ]
+}

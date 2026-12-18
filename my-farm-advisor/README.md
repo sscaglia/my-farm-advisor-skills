@@ -28,6 +28,12 @@ with **no API keys, logins, or paid services anywhere in the default path**:
 | Admin boundaries / choropleth | geoadmin L1/L2 + combined FIPS | GADM L1/L2 (PRUID-enriched) | `--gadm-iso AUS` (live-verified: 568 LGA units) | `--gadm-iso <ISO3>` — any country; L0 worldwide already |
 | Corn RM / Soybean MG (**derived**) | Heuristic FIPS models computed in-house from our own POWER weather — annual `rm_by_fips_YYYY` + 5-year averages | provincial analog | season calendar | season calendar |
 
+Argentina is a first-class non-US route: Entre Ríos fields use the INTA
+1:100,000 soil survey and the INTA National Map of Crops (MNC, 30 m,
+2020/21→) instead of the generic WorldCereal/SoilGrids fallback. See
+[`soil/argentina-soil/README.md`](soil/argentina-soil/README.md) and the
+[Argentina runbook](data-pipeline/references/argentina-data-sources.md).
+
 Maturity maps are **models, not licensed data**. No open authoritative
 source exists for corn RM or soybean MG — each seed company publishes its own
 proprietary version — so we generate ours from literature-based heat-unit and
@@ -272,6 +278,7 @@ The umbrella entrypoint is [`SKILL.md`](SKILL.md). From there, the skill routes 
 | Area             | What it covers                                                         | Start here                                               |
 | ---------------- | ---------------------------------------------------------------------- | -------------------------------------------------------- |
 | Admin            | Geospatial administration and interactive map workflows                | [`admin/INDEX.md`](admin/INDEX.md)                       |
+| Dashboard        | Interactive grower-level row-crop intelligence dashboard               | [`dashboard/INDEX.md`](dashboard/INDEX.md)               |
 | Data Sources     | Canonical rebuilds, data pipelines, and farm intelligence reporting    | [`data-sources/INDEX.md`](data-sources/INDEX.md)         |
 | EDA              | Exploratory analysis, comparisons, correlations, and time-series views | [`eda/INDEX.md`](eda/INDEX.md)                           |
 | Field Management | Boundaries, field sampling, and headlands workflows                    | [`field-management/INDEX.md`](field-management/INDEX.md) |
@@ -280,6 +287,72 @@ The umbrella entrypoint is [`SKILL.md`](SKILL.md). From there, the skill routes 
 | Terrain          | DEM source policy, elevation provenance, and terrain derivatives       | [`terrain/INDEX.md`](terrain/INDEX.md)                   |
 | Strategy         | Crop strategy and maturity planning workflows                          | [`strategy/INDEX.md`](strategy/INDEX.md)                 |
 | Weather          | NASA POWER weather ingestion and downstream weather analysis           | [`weather/INDEX.md`](weather/INDEX.md)                   |
+
+The EDA area carries two runnable, code-backed subskills. **Field-Comparison EDA**
+([`eda/eda-field-comparison/`](eda/eda-field-comparison/)) compares field boundaries,
+CDL/MNC crop history, and daily weather across growers at field, field-year, and grower
+level, and writes static artifacts only — nine PNG figures, twelve CSV tables, and a
+`manifest.json` — to
+`${DATA_PIPELINE_DATA_ROOT}/data-pipeline/eda/field-comparison/`. The one-time Assignment 2
+write-up assembled from those artifacts is
+[`eda/field-comparison-report.html`](eda/field-comparison-report.html).
+
+### Final Project — Row Crop Intelligence Dashboard
+
+**Skill:** [`dashboard/row-crop-intelligence/`](dashboard/row-crop-intelligence/README.md) —
+decision-first grower-level Streamlit + Plotly dashboard for integrated field
+intelligence. It answers **which core field the grower should inspect or
+prioritize first next season (2026 from 2025 evidence) and what is driving that
+priority**, evaluates all farm fields, selects core analytical fields with a
+transparent rule, and reports excluded fields with reasons.
+
+- **Reference farm:** `ar-grower` / `ar-farm`, Entre Ríos, Argentina (10 fields;
+  core 5: `ar-r1`, `ar-r2`, `ar-r3`, `ar-o5`, `ar-o7`; excluded 5:
+  `ar-o1`, `ar-o2`, `ar-o3` non-agricultural in 2025; `ar-o4`, `ar-o6` missing
+  INTA soil summary).
+- **Dashboard tabs:** top decision banner (evidence year → next-season horizon
+  + dynamic current-view priority call), Overview (ranking + vigor-vs-soil
+  scatter + selected-field snapshot), Farm map, Crop health & rotation
+  (Sentinel-2 NDVI + MNC crop composition), Weather & climate (rain,
+  temperature, GDD campaigns), Soil & sustainability (INTA score + SoilGrids
+  cross-check), Field explorer (all-field coverage audit).
+- **Run:** install `streamlit` and `plotly` in the runtime virtualenv, then
+  `run_row_crop_dashboard.py --grower ar-grower --farm ar-farm` from the repo
+  root (see the [skill README](dashboard/row-crop-intelligence/README.md#quick-start)).
+- **Write-up:** [`dashboard/row-crop-intelligence/docs/SUPPLEMENTARY_DASHBOARD_INFO.md`](dashboard/row-crop-intelligence/docs/SUPPLEMENTARY_DASHBOARD_INFO.md)
+  covers project overview, datasets, dashboard explanation, analytical
+  interpretation, and AI usage.
+
+### Assignment 3 — Crop Health & Environment Analysis
+
+**Skill:** [`eda-season-storyline`](eda/eda-season-storyline/README.md) — one aligned
+season dashboard per field-year, with generated annotations and captions.
+
+- **Field-year:** `ia-r3` (Kossuth County, Iowa, 661.9 ac), a corn/soybean rotation.
+  Prototype **2024, corn**: 97.6 % of field pixels in the USDA CDL, 7 clean Sentinel-2
+  scenes (33-day longest gap), 214 days of complete weather. All five seasons
+  (2021-2025) are rendered, including the dry 2022 and the split 2025 (90.4 % soy).
+- **Inputs (approved `data-pipeline` tree only):** the field's `daily_weather.csv`
+  (NASA POWER), `derived/tables/ia_<year>_cdl.csv` for the crop-year, and the Sentinel-2
+  manifest plus `*_ndvi.tif` rasters.
+- **Metrics:** GDD base 10 °C on daily mean `T2M`; wet day ≥ 1 mm, heavy rain ≥ 25 mm;
+  heat day `T2M_MAX ≥ 32 °C`; frost day `T2M_MIN ≤ 0 °C`; dry spell ≥ 14 consecutive
+  days < 1 mm; NDVI peak, fastest green-up, trapezoidal NDVI·days; a same-field
+  2021-2025 climate reference on every panel.
+- **Dashboard:** `my-farm-advisor/eda/eda-season-storyline/examples/output/ia-r3_2024_season_dashboard.png`
+  (other years beside it). Under `data-pipeline` the same run writes to
+  `eda/season-storyline/ia-r3/`.
+- **Rerun:** `run_season_storyline.py --grower ia-grower --field ia-r3 --years 2021 2022 2023 2024 2025 --prototype-year 2024`
+  (full command in the [subskill README](eda/eda-season-storyline/README.md#run-it)).
+- **Limitations:** seven scenes per season with gaps of 33-55 days, so the NDVI line is
+  interpolated between observations; NDVI is a single field mean, never per-pixel;
+  Sentinel-2 only, because the runtime's Landsat NDVI does not reproduce from its own
+  red/NIR bands; weather is a county grid cell shared with `ia-r2`, not a rain gauge;
+  the climate mean is the mean of the years passed to `--years`; the crop label is the
+  dominant CDL class, not a whole-field promise; and nothing here is a yield model.
+  `ar-r1` was rejected — no Argentine CDL and no December-February scenes for the
+  summer-crop peak.
+
 
 ## Typical Workflow
 
